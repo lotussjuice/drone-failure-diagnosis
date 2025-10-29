@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnóstico de Drones</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Diagnóstico de Fallas en Drones</h1>
+      <a href="/historial" class="link-historial">Ver Historial</a>
+    </header>
+
+    <div class="card">
+      <h2>Seleccione los síntomas observados</h2>
+      
+      <form method="post" id="diagnosticForm">
+        <label>
+          Número del dron:
+          <input type="text" name="numero_dron" placeholder="Ej: DRN001" required>
+        </label>
+
+        <div class="symptoms-grid">
+          {% for hecho in hechos %}
+          <label class="symptom-item">
+            <input 
+              type="checkbox" 
+              name="hechos" 
+              value="{{ hecho }}">
+            <span>{{ hecho }}</span>
+          </label>
+          {% endfor %}
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Diagnosticar</button>
+          <button type="button" class="btn-secondary" onclick="limpiarFormulario()">Limpiar</button>
+        </div>
+      </form>
+    </div>
+
+    <footer>
+      <p>Sistema Experto de Diagnóstico de Drones © 2025</p>
+    </footer>
+  </div>
+
+  <script>
+    function limpiarFormulario() {
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+      checkboxes.forEach(checkbox => {
+        checkbox.checked = false;
+      });
+    }
+  </script>
+</body>
+</html>

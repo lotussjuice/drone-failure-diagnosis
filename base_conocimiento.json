@@ -1,0 +1,73 @@
+{
+  "hechos": [
+    "El dron no enciende",
+    "Batería con voltaje bajo",
+    "Batería muy baja",
+    "Motor no gira",
+    "Led rojo parpadeante en control/mando",
+    "Vibración alta",
+    "Ruido anormal del motor",
+    "El dron se inclina en vuelo",
+    "Sin imagen de cámara",
+    "Radio sin conexión",
+    "Estado failsafe activado",
+    "Hélice delantera no responde",
+    "Pitido continuo en ESC",
+    "Balanceo en eje al volar",
+    "Vuelo irregular",
+    "Flips involuntarios"
+  ],
+
+  "reglas": [
+    {
+      "titulo": "Batería defectuosa",
+      "hechos": ["El dron no enciende", "Batería con voltaje bajo"],
+      "diagnostico": "Fallo en la batería: descargada o dañada. Recomendación: verifique el voltaje con un multímetro y reemplace la batería si presenta celdas en mal estado."
+    },
+    {
+      "titulo": "Batería crítica en vuelo",
+      "hechos": ["Dron en vuelo", "Batería muy baja"],
+      "diagnostico": "Fallo en la batería: nivel crítico que puede causar apagado en vuelo. Recomendación: aterrice de inmediato y sustituya la batería antes de un nuevo vuelo."
+    },
+    {
+      "titulo": "Motor bloqueado",
+      "hechos": ["Motor no gira", "Led rojo parpadeante en control/mando"],
+      "diagnostico": "Fallo en motor: bloqueado, atascado o ESC defectuoso. Recomendación: inspeccione el motor, limpie obstrucciones y pruebe el ESC con otro canal."
+    },
+    {
+      "titulo": "ESC defectuoso",
+      "hechos": ["Pitido continuo en ESC", "Motor no gira"],
+      "diagnostico": "Fallo en ESC: no entrega señal correcta al motor. Recomendación: revise conexiones de señal, calibre el ESC y reemplace si persiste el error."
+    },
+    {
+      "titulo": "Hélice desbalanceada",
+      "hechos": ["El dron se inclina en vuelo", "Vibración alta"],
+      "diagnostico": "Falla mecánica: hélice desbalanceada o montaje incorrecto. Recomendación: calibre o reemplace las hélices y verifique que estén firmemente ajustadas."
+    },
+    {
+      "titulo": "Falla de comunicación",
+      "hechos": ["Sin imagen de cámara", "Radio sin conexión", "Estado failsafe activado"],
+      "diagnostico": "Fallo en el enlace de video/control: señal perdida o receptor defectuoso. Recomendación: revise antenas, frecuencia de enlace y configuración del failsafe."
+    },
+    {
+      "titulo": "Hélice delantera rota o desconectada",
+      "hechos": ["Hélice delantera no responde", "Motor no gira"],
+      "diagnostico": "Falla mecánica: hélice rota o conexión al motor defectuosa. Recomendación: inspeccione el conector, cambie la hélice y asegure el eje del motor."
+    },
+    {
+      "titulo": "Fallo mecánico en motor",
+      "hechos": ["Vibración alta", "Ruido anormal del motor"],
+      "diagnostico": "Falla mecánica en motor: desalineación o desgaste de componentes. Recomendación: desmonte el motor y revise cojinetes, ejes y soporte de montaje."
+    },
+    {
+      "titulo": "Giroscopio descalibrado",
+      "hechos": ["Balanceo en eje al volar", "Vuelo irregular"],
+      "diagnostico": "Falla de sensor: giroscopio descalibrado, afectando estabilidad. Recomendación: ejecute el proceso de calibración del sensor en superficie nivelada."
+    },
+    {
+      "titulo": "Desbalance provoca flips involuntarios",
+      "hechos": ["Flips involuntarios", "El dron se inclina en vuelo"],
+      "diagnostico": "Falla de montaje: desbalance o hélice irregular causando flips involuntarios. Recomendación: revise la simetría del montaje y sustituya las hélices defectuosas."
+    }
+  ]
+}

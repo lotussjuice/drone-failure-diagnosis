@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial de Diagnósticos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Historial de Diagnósticos</h1>
+      <a href="/" class="link-back">← Volver</a>
+    </header>
+
+    <div class="card">
+      {% if registros %}
+      <div class="actions">
+        <form method="post" action="/borrar_historial" onsubmit="return confirm('¿Desea borrar todo el historial?');">
+          <button type="submit" class="btn-danger">Borrar Historial</button>
+        </form>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Número del dron</th>
+            <th>Hechos observados</th>
+            <th>Diagnósticos</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for fecha, numero_dron, notas, diagnostico in registros %}
+          <tr>
+            <td>{{ fecha }}</td>
+            <td>{{ numero_dron }}</td>
+            <td>{{ notas }}</td>
+            <td>{{ diagnostico }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty">
+        <p>No hay registros disponibles</p>
+        <a href="/" class="btn-primary">Realizar diagnóstico</a>
+      </div>
+      {% endif %}
+    </div>
+
+    <footer>
+      <p>Sistema Experto de Diagnóstico de Drones © 2025</p>
+    </footer>
+  </div>
+</body>
+</html>
+    

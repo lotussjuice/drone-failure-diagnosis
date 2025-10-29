@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultado del Diagnóstico</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Resultado del Diagnóstico</h1>
+      <a href="/" class="link-back">← Nueva consulta</a>
+    </header>
+
+    <div class="card">
+      <h2>Dron: {{ numero_dron }}</h2>
+
+      <div class="results-section">
+        <h3>Errores detectados:</h3>
+        <ul>
+          {% for hecho in hechos %}
+            <li>{{ hecho }}</li>
+          {% endfor %}
+        </ul>
+
+        <h3>Diagnósticos encontrados:</h3>
+        {% for d in diagnosticos %}
+        <div class="result-box {% if d.titulo == 'Sin coincidencias' %}warning{% endif %}">
+          <h4>{{ d.titulo }}</h4>
+          <p>{{ d.diagnostico }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="result-actions">
+        <a href="/" class="btn-primary">Nuevo Diagnóstico</a>
+        <a href="/historial" class="btn-secondary">Ver Historial</a>
+      </div>
+    </div>
+
+    <footer>
+      <p>Sistema Experto de Diagnóstico de Drones © 2025</p>
+    </footer>
+  </div>
+</body>
+</html>
